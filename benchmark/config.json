@@ -1,0 +1,59 @@
+{
+  "model": "SET-ME (exact model id)",
+  "framework": "plain HTML and CSS",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "max_output_tokens": 8000,
+  "price_per_mtok": {
+    "input": null,
+    "output": null
+  },
+  "systems": {
+    "B0": {
+      "label": "original coding model prompt"
+    },
+    "B1": {
+      "label": "professional design prompt",
+      "system_prompt_file": "systems/b1-design-prompt.md"
+    },
+    "B2": {
+      "label": "Anthropic frontend-design",
+      "system_prompt_file": "systems/external/anthropic-frontend-design.md"
+    },
+    "B3": {
+      "label": "UI UX Pro Max",
+      "system_prompt_file": "systems/external/ui-ux-pro-max.md"
+    },
+    "B4": {
+      "label": "Impeccable",
+      "system_prompt_file": "systems/external/impeccable.md"
+    },
+    "B5": {
+      "label": "curated human specification",
+      "system_prompt_file": "systems/external/human-spec.md"
+    },
+    "T1": {
+      "label": "TasteLayer rules",
+      "status": "not_implemented"
+    },
+    "T2": {
+      "label": "rules + retrieval",
+      "status": "not_implemented"
+    },
+    "T3": {
+      "label": "retrieval + learned ranking",
+      "status": "not_implemented"
+    },
+    "T4": {
+      "label": "personalised ranking",
+      "status": "not_implemented"
+    },
+    "T5": {
+      "label": "full loop",
+      "status": "not_implemented"
+    }
+  }
+}
