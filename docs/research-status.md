@@ -28,4 +28,4 @@ The repository held only TASTELAYER.md (planning notes; its claims are unverifie
   adapters, PostgreSQL adapter, layered-background contrast beyond flagging.
 - Audit results are automated checks, not WCAG certification. It was developed
   against our own templates; behaviour on third-party sites is untested.
-- CI passes, but the 7 tests that need the font corpus skip there.
+- CI fetches the pinned font corpus, so font tests run there too.

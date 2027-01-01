@@ -9,5 +9,6 @@ jobs:
         with: {python-version: "3.11"}
       - run: pip install -e ".[dev]"
       - run: python -m playwright install --with-deps chromium
-      # Font-corpus tests skip unless data/fonts/index.json exists.
+      - run: bash scripts/fetch_fonts.sh
+      - run: tastelayer fonts index
       - run: python -m pytest -q
