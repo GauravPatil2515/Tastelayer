@@ -103,20 +103,28 @@ def select_direction(project: str, direction_id: str) -> dict:
     d = _direction(project, direction_id)
     mem = Memory(Path(project))
     mem.write("approved", d.model_dump())
+    # context.json is written with directions.json, so it names what is being approved
+    mem.write("approved_brief", mem.read("run/context")["brief"])
     mem.append("decisions", {"action": "select", "direction": d.id, "name": d.name})
     return {"approved": d.id, "name": d.name}
 
 
 def _approved(project: str) -> Direction:
-    data = Memory(Path(project)).read("approved")
+    mem = Memory(Path(project))
+    data = mem.read("approved")
     if not data:
         raise FileNotFoundError("no approved direction; run select_direction first")
+    owner = (mem.read("approved_brief") or {}).get("business_name")
+    current = (mem.read("run/context") or {}).get("brief", {}).get("business_name")
+    if not owner or owner != current:
+        raise ValueError(f"the approval belongs to {owner or 'an unrecorded brief'}, not {current}; "
+                         "run select_direction again")
     return Direction.model_validate(data)
 
 
 def export_design_system(project: str, out: str | None = None, force: bool = False) -> dict:
     d = _approved(project)
-    brief = Memory(Path(project)).read("brief")
+    brief = Memory(Path(project)).read("approved_brief")
     target = Path(out) if out else Path(project) / "design-system"
     by_name = {f.family: f for f in _index()}
     diff = export.export(brief["business_name"], d, by_name, target, force)

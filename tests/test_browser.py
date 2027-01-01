@@ -44,3 +44,23 @@ def test_specimens_render_with_the_real_font(records, tmp_path):
     out = service.render_specimens(str(ROOT / "examples/briefs/pipemint.json"), str(tmp_path), ["Inter"])
     assert out["issues"] == []
     assert {p.name for p in (tmp_path / "screenshots").iterdir()} == {"inter-375.png", "inter-1440.png"}
+
+
+def _brief(tmp_path, name, **changes):
+    data = json.loads((ROOT / "examples/briefs/pipemint.json").read_text())
+    data["business_name"] = name
+    data["content"].update(changes)
+    path = tmp_path / f"{name.replace(' ', '-')}.json"
+    path.write_text(json.dumps(data))
+    return str(path)
+
+
+def test_approval_does_not_carry_over_to_another_business(records, tmp_path):
+    project = str(tmp_path)
+    service.generate_directions(project, _brief(tmp_path, "Alpha Law"), check=False)
+    service.select_direction(project, "direction-01")
+    service.generate_directions(project, _brief(tmp_path, "Beta Toys"), check=False)
+    with pytest.raises(ValueError, match="Alpha Law"):
+        service.export_design_system(project)
+    service.select_direction(project, "direction-01")
+    service.export_design_system(project)

@@ -10,5 +10,7 @@
 - Fixed: MCP generate, audit and consistency tools failed inside the server's event loop.
 - Fixed: some valid brand colours and `#RGB` crashed generation; other formats are now
   rejected with a clear message.
+- Fixed: an approval could be exported under another business's brief. Approvals made
+  before this change need `select` again.
 - Fixed: the font index stored relative paths, so CLI and MCP failed from other
   directories. Rebuild older indexes with `tastelayer fonts index`.
