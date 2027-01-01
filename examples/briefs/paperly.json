@@ -1,0 +1,38 @@
+{
+  "id": "paperly",
+  "business_name": "Paperly",
+  "industry": "Education",
+  "description": "Academic writing and document platform for research reports and journal papers.",
+  "audience": [
+    "students",
+    "researchers",
+    "academic authors"
+  ],
+  "positioning": "A calm, reliable writing workspace",
+  "conversion_goal": "Start writing",
+  "website_type": "marketing",
+  "content": {
+    "headline": "Write the research, not the formatting",
+    "subheadline": "Draft, cite and export academic documents in one place.",
+    "cta": "Start writing",
+    "sections": [
+      {
+        "title": "Structured drafting",
+        "body": "Chapters, sections and references stay organised."
+      },
+      {
+        "title": "Citations",
+        "body": "Keep sources attached to the claims they support."
+      },
+      {
+        "title": "Export",
+        "body": "Produce LaTeX and DOCX documents."
+      }
+    ]
+  },
+  "pages": [
+    "home",
+    "templates",
+    "docs"
+  ]
+}

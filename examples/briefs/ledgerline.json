@@ -1,0 +1,68 @@
+{
+  "id": "ledgerline",
+  "business_name": "Ledgerline",
+  "industry": "Finance",
+  "description": "Portfolio analytics dashboard for investment operations teams.",
+  "audience": [
+    "analysts",
+    "operations teams"
+  ],
+  "positioning": "Precise, reliable data infrastructure for institutional teams",
+  "conversion_goal": "Review exceptions",
+  "website_type": "dashboard",
+  "content": {
+    "headline": "Reconciliation overview",
+    "subheadline": "Positions, cash and exceptions for the current cycle.",
+    "cta": "Review exceptions",
+    "sections": [
+      {
+        "title": "Exceptions",
+        "body": "Breaks needing review, ordered by exposure."
+      },
+      {
+        "title": "Cash",
+        "body": "Balances by custodian and currency."
+      }
+    ],
+    "table": {
+      "caption": "Illustrative positions (sample data)",
+      "columns": [
+        "Instrument",
+        "Quantity",
+        "Value (₹)",
+        "Change"
+      ],
+      "rows": [
+        [
+          "SAMPLE-A",
+          "1,200",
+          "14,56,890.00",
+          "+2.4%"
+        ],
+        [
+          "SAMPLE-B",
+          "860",
+          "8,02,115.50",
+          "-0.8%"
+        ],
+        [
+          "SAMPLE-C",
+          "4,310",
+          "22,10,004.25",
+          "+0.1%"
+        ],
+        [
+          "SAMPLE-D",
+          "95",
+          "1,18,670.75",
+          "-3.2%"
+        ]
+      ]
+    }
+  },
+  "pages": [
+    "overview",
+    "positions",
+    "exceptions"
+  ]
+}

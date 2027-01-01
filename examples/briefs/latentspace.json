@@ -1,0 +1,38 @@
+{
+  "id": "latentspace",
+  "business_name": "LatentSpace",
+  "industry": "Education",
+  "description": "Machine learning education brand teaching representation learning through visual lessons.",
+  "audience": [
+    "students",
+    "self-taught developers",
+    "beginners"
+  ],
+  "positioning": "Friendly, creative and technical learning community",
+  "conversion_goal": "Start the first lesson",
+  "website_type": "editorial",
+  "content": {
+    "headline": "See what your model is learning",
+    "subheadline": "Visual, code-first lessons on embeddings, geometry and evaluation.",
+    "cta": "Start the first lesson",
+    "sections": [
+      {
+        "title": "Lessons",
+        "body": "Short essays with runnable notebooks."
+      },
+      {
+        "title": "Visual intuition",
+        "body": "Diagrams for every abstraction."
+      },
+      {
+        "title": "Community",
+        "body": "Share experiments and questions."
+      }
+    ]
+  },
+  "pages": [
+    "home",
+    "lessons",
+    "about"
+  ]
+}

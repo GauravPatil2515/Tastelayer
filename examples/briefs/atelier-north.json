@@ -1,0 +1,37 @@
+{
+  "id": "atelier-north",
+  "business_name": "Atelier North",
+  "industry": "Architecture",
+  "description": "Architecture studio designing private houses and small cultural buildings.",
+  "audience": [
+    "private clients",
+    "cultural institutions"
+  ],
+  "positioning": "Premium, crafted and considered studio practice",
+  "conversion_goal": "Arrange a visit",
+  "website_type": "portfolio",
+  "content": {
+    "headline": "Buildings shaped by light, site and time",
+    "subheadline": "A small studio working slowly on houses and places for culture.",
+    "cta": "Arrange a visit",
+    "sections": [
+      {
+        "title": "Houses",
+        "body": "Homes designed around the way a site is lived in."
+      },
+      {
+        "title": "Cultural work",
+        "body": "Rooms for reading, showing and gathering."
+      },
+      {
+        "title": "Practice",
+        "body": "Drawings, models and material studies from first sketch to site."
+      }
+    ]
+  },
+  "pages": [
+    "home",
+    "projects",
+    "studio"
+  ]
+}

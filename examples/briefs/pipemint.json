@@ -1,0 +1,41 @@
+{
+  "id": "pipemint",
+  "business_name": "Pipemint",
+  "industry": "AI consultancy",
+  "description": "Consultancy building workflow automation and custom AI systems for established businesses.",
+  "audience": [
+    "business owners",
+    "enterprise decision makers"
+  ],
+  "positioning": "Premium technical partner; trusted, clear and approachable",
+  "conversion_goal": "Book a consultation",
+  "website_type": "marketing",
+  "content": {
+    "headline": "Automation that fits how your business already works",
+    "subheadline": "We design and integrate AI systems around your existing tools and team.",
+    "cta": "Book a consultation",
+    "sections": [
+      {
+        "title": "Workflow automation",
+        "body": "Map repetitive work and automate the parts that are safe to automate."
+      },
+      {
+        "title": "Custom AI systems",
+        "body": "Build models and retrieval around your own data."
+      },
+      {
+        "title": "Integration",
+        "body": "Connect to the software you already run."
+      }
+    ]
+  },
+  "pages": [
+    "home",
+    "services",
+    "contact"
+  ],
+  "avoid": [
+    "overly futuristic styling",
+    "playful"
+  ]
+}
