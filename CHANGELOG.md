@@ -7,5 +7,6 @@
 - Browser previews and audit; DESIGN.md, token and CSS export.
 - CLI, MCP server, benchmark dry run, blind study page, research notes.
 - `fonts specimen`: specimen pages and screenshots with glyph and fallback checks.
+- Fixed: MCP generate, audit and consistency tools failed inside the server's event loop.
 - Fixed: the font index stored relative paths, so CLI and MCP failed from other
   directories. Rebuild older indexes with `tastelayer fonts index`.

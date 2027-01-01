@@ -1,4 +1,7 @@
 """MCP stdio server. Tool errors are returned to the client by the SDK."""
+import asyncio
+import functools
+
 from mcp.server.fastmcp import FastMCP
 
 from . import service
@@ -74,8 +77,19 @@ def record_feedback(project: str, direction_id: str, verdict: str, comment: str 
 TOOLS = [analyze_project, extract_brand_identity, recommend_fonts, generate_palette, retrieve_references,
          generate_directions, compare_directions, select_direction, export_design_system, audit_website,
          check_consistency, suggest_fixes, record_feedback]
+BROWSER_TOOLS = {generate_directions, audit_website, check_consistency}
+
+
+def _in_thread(tool):
+    """Playwright's sync API refuses to run on the server's event loop."""
+    @functools.wraps(tool)
+    async def run(*args, **kwargs):
+        return await asyncio.to_thread(tool, *args, **kwargs)
+    return run
+
+
 for tool in TOOLS:
-    server.add_tool(tool)
+    server.add_tool(_in_thread(tool) if tool in BROWSER_TOOLS else tool)
 
 
 def main() -> None:
