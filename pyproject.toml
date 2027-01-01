@@ -1,0 +1,19 @@
+[project]
+name = "tastelayer"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2", "typer", "fonttools", "brotli", "uharfbuzz", "playwright"]
+[project.optional-dependencies]
+mcp = ["mcp>=1.2,<2"]
+dev = ["pytest", "mcp>=1.2,<2"]
+[project.scripts]
+tastelayer = "tastelayer.cli:app"
+tastelayer-mcp = "tastelayer.mcp_server:main"
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools]
+packages = ["tastelayer"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["browser: needs Chromium", "fonts: needs the local font corpus"]
