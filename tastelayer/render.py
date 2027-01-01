@@ -96,7 +96,7 @@ body{{font:400 var(--text-body)/1.6 var(--font-body);background:var(--color-back
 header,main,footer{{max-width:1120px;margin:auto;padding:var(--space-4) 20px}}
 header{{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-3)}}
 nav{{display:flex;flex-wrap:wrap;gap:var(--space-4)}}a{{color:var(--color-primary)}}
-h1,h2{{font-family:var(--font-heading);font-weight:{hw};line-height:1.1;letter-spacing:{d.tracking["heading"]};overflow-wrap:break-word}}
+h1,h2{{font-family:var(--font-heading);font-weight:{hw};line-height:1.1;letter-spacing:{d.tracking["heading"]};overflow-wrap:anywhere}}
 h1{{font-size:var(--text-h1);max-width:18ch}}h2{{font-size:var(--text-h3);margin-bottom:var(--space-3)}}
 p,li{{max-width:68ch}}ul{{padding-left:1.2em}}
 .hero{{padding:var(--space-6) 0}}.hero p{{color:var(--color-text-secondary);margin:var(--space-4) 0;font-size:1.125rem}}

@@ -111,12 +111,15 @@ def pair(records, ctx: Context, heading_categories: set[str], body_categories: s
     data = rank(records, ctx, "data", reuse=reuse)
     if not headings or not bodies or not data:
         raise ValueError(f"no eligible fonts: heading={len(headings)} body={len(bodies)} data={len(data)}")
-    systems = []
+    measured = []
     for hs, h, hr in headings:
         weight = min(h.weights, key=lambda w: abs(w - 700))
         lines, overflow = headline_lines(h, ctx.brief.content.headline, hero_px, weight, 375 - 40)
-        if overflow:
-            continue
+        measured.append((hs, h, hr, weight, lines, overflow))
+    # if a word is too long for every family, keep them all and let CSS break it
+    measured = [m for m in measured if not m[5]] or measured
+    systems = []
+    for hs, h, hr, weight, lines, overflow in measured:
         for bs, b, br in bodies:
             x_gap = abs(h.x_height - b.x_height)
             score = 0.5 * hs + 0.5 * bs - 0.3 * x_gap - 0.04 * max(0, lines - 3)
@@ -130,5 +133,6 @@ def pair(records, ctx: Context, heading_categories: set[str], body_categories: s
                                                       (h, b, data[0][1])}.values()) / 1024)},
                 reasons=[f"heading {h.family}: " + "; ".join(hr), f"body {b.family}: " + "; ".join(br),
                          f"data {data[0][1].family}: " + "; ".join(data[0][2]),
-                         f"headline wraps to {lines} line(s) at 375px/{hero_px}px (HarfBuzz)"]))
+                         f"headline wraps to {lines} line(s) at 375px/{hero_px}px (HarfBuzz)"]
+                + (["a headline word breaks mid-word at 375px"] if overflow else [])))
     return sorted(systems, key=lambda s: (-s.score, s.heading, s.body))

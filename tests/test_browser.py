@@ -64,3 +64,9 @@ def test_approval_does_not_carry_over_to_another_business(records, tmp_path):
         service.export_design_system(project)
     service.select_direction(project, "direction-01")
     service.export_design_system(project)
+
+
+def test_very_long_headline_word_still_renders(records, tmp_path):
+    headline = "Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz erklärt"
+    report = service.generate_directions(str(tmp_path), _brief(tmp_path, "Amt", headline=headline))
+    assert report["issues"]["critical"] == 0

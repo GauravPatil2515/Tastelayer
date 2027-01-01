@@ -12,5 +12,6 @@
   rejected with a clear message.
 - Fixed: an approval could be exported under another business's brief. Approvals made
   before this change need `select` again.
+- Fixed: a very long headline word stopped generation.
 - Fixed: the font index stored relative paths, so CLI and MCP failed from other
   directories. Rebuild older indexes with `tastelayer fonts index`.
