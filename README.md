@@ -40,3 +40,9 @@ unavailable until a licensed reference set exists.
     python -m pytest -q
 
 See docs/architecture.md and docs/research-status.md.
+
+## License
+
+MIT, see LICENSE. The third-party baseline prompt in benchmark/systems/external/
+keeps its own Apache 2.0 license. Fonts are fetched separately under their own
+licenses.
