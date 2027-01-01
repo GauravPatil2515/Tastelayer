@@ -1,9 +1,10 @@
 """Versioned schema shared by all modules (see docs/architecture.md)."""
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from . import SCHEMA_VERSION
+from .color import hex_to_rgb, rgb_to_hex
 
 WebsiteType = Literal["marketing", "ecommerce", "dashboard", "portfolio", "editorial", "redesign"]
 
@@ -51,6 +52,14 @@ class Brief(Strict):
     avoid: list[str] = Field(default_factory=list)
     assets: list[str] = Field(default_factory=list)
     content_is_sample: bool = True
+
+    @field_validator("brand_colors")
+    @classmethod
+    def _hex_colors(cls, values: list[str]) -> list[str]:
+        try:
+            return [rgb_to_hex(hex_to_rgb(v)) for v in values]
+        except ValueError:
+            raise ValueError(f"brand colours must be #RGB or #RRGGBB, got {values}") from None
 
 
 class Inferred(Strict):

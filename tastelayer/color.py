@@ -1,9 +1,13 @@
 """OKLCH palette construction, sRGB gamut mapping and WCAG 2.x contrast.
 OKLab matrices: Bjorn Ottosson, https://bottosson.github.io/posts/oklab/"""
+from __future__ import annotations
+
 import hashlib
 import math
+from typing import TYPE_CHECKING
 
-from .schema import Palette
+if TYPE_CHECKING:  # schema imports this module
+    from .schema import Palette
 
 
 def _lin(c: float) -> float:
@@ -16,7 +20,9 @@ def _gam(c: float) -> float:
 
 def hex_to_rgb(h: str) -> tuple[float, float, float]:
     h = h.lstrip("#")
-    if len(h) != 6:
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    if len(h) != 6 or set(h) - set("0123456789abcdefABCDEF"):
         raise ValueError(f"expected #RRGGBB, got {h!r}")
     return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
 
@@ -120,12 +126,15 @@ def generate(name: str, hue: float, mode: str, chroma: float = 0.12, tint: float
              brand: str | None = None) -> Palette:
     light = mode == "light"
     if brand:
+        brand = rgb_to_hex(hex_to_rgb(brand))
         _, bc, bh = rgb_to_oklch(hex_to_rgb(brand))
         hue, chroma = bh, bc
     n = lambda L, C=tint: oklch_to_hex(L, C, hue)
     bg, surface, muted = (n(.975), n(.995, tint / 2), n(.945)) if light else (n(.17), n(.215), n(.255))
     bgs = [bg, surface, muted]
-    primary = ensure_contrast(brand or oklch_to_hex(.48 if light else .76, chroma, hue), [bg], 4.5)
+    # in dark mode the label is #111111, which is slightly lighter than the background
+    primary = ensure_contrast(brand or oklch_to_hex(.48 if light else .76, chroma, hue),
+                              [bg] if light else [bg, "#111111"], 4.5)
     on = max(("#FFFFFF", "#111111"), key=lambda c: contrast(c, primary))
     pl, pc, ph = rgb_to_oklch(hex_to_rgb(primary))
     direction = -1 if on == "#FFFFFF" else 1
@@ -146,6 +155,7 @@ def generate(name: str, hue: float, mode: str, chroma: float = 0.12, tint: float
     }
     if brand and primary != brand.upper():
         roles["brand_original"] = brand.upper()  # preserved; not used for text
+    from .schema import Palette
     p = Palette(name=name, mode=mode, roles=roles)
     if problems := validate(p):
         raise ValueError("; ".join(problems))

@@ -1,4 +1,5 @@
 import json
+import random
 from pathlib import Path
 
 import pytest
@@ -154,3 +155,24 @@ def test_index_paths_are_absolute(tmp_path, tiny_font, monkeypatch):
     monkeypatch.chdir(tmp_path)
     [record], _ = fonts.ingest(Path("."), ["tiny"])
     assert Path(record.file).is_absolute() and Path(record.license_file).is_absolute()
+
+
+@pytest.mark.parametrize("brand", ["#0A7F5A", "#FFF", "#000", "#777777", "#FF0000", "#00FF00", "#0000FF"])
+@pytest.mark.parametrize("mode", ["light", "dark"])
+def test_any_valid_brand_colour_makes_a_palette(brand, mode):
+    assert color.validate(color.generate("p", 0, mode, brand=brand)) == []
+
+
+def test_random_brand_colours_make_palettes():
+    rng = random.Random(0)
+    for _ in range(500):
+        brand = f"#{rng.randrange(1 << 24):06X}"
+        for mode in ("light", "dark"):
+            color.generate("p", 0, mode, brand=brand)
+
+
+def test_brief_brand_colours_are_normalised_or_rejected(brief):
+    data = brief.model_dump()
+    assert Brief.model_validate({**data, "brand_colors": ["#fff"]}).brand_colors == ["#FFFFFF"]
+    with pytest.raises(ValueError, match="#RRGGBB"):
+        Brief.model_validate({**data, "brand_colors": ["navy"]})
